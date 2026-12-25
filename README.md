@@ -2,7 +2,7 @@
 
 English | [Deutsch](README.de.md)
 
-Connect local MCP clients to StudioMeyer Memory and StudioMeyer RAG over stdio using `uvx`. Both packages use Python 3.10+ and the standard library.
+Connect local MCP clients to StudioMeyer Memory and StudioMeyer RAG over stdio using `uvx`. Both packages use Python 3.10+ and the standard library. Use version 0.1.1 or later for the StudioMeyer HTTP user-agent.
 
 | Server | PyPI package | MCP Registry name |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Set `STUDIOMEYER_MEMORY_API_KEY` or `STUDIOMEYER_RAG_API_KEY` in the process env
 
 The bridge forwards individual UTF-8 JSON-RPC messages, handles JSON and POST SSE responses, and sends the negotiated MCP session and protocol headers. SSE server requests and notifications are forwarded during ordinary requests, and client replies are posted separately. Notifications accepted with HTTP 202 produce no stdout response. The connection timeout and socket read timeout are 30 seconds; each response stream is limited to 16 MiB. Only explicitly read-only MCP methods are retried on HTTP 429, 5xx or connection errors before a response stream opens, with up to three attempts and backoff (Retry-After is respected up to 15 seconds). `tools/call` and other potentially state-changing operations are sent once. On uncertain failures, inspect the operation's outcome before retrying.
 
-Standalone GET SSE streams, resumable SSE, automatic session recovery and explicit session DELETE are outside the scope of version 0.1.0. Reconnect the local client after session expiration. The initialization exchange is synchronous; ordinary requests may run concurrently.
+Standalone GET SSE streams, resumable SSE, automatic session recovery and explicit session DELETE are outside the scope of version 0.1.x. Reconnect the local client after session expiration. The initialization exchange is synchronous; ordinary requests may run concurrently.
 
 ## Development
 

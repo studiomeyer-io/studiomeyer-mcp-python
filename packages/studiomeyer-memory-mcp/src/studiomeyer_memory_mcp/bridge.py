@@ -199,9 +199,10 @@ def redact(value, key):
 
 
 class Bridge:
-    def __init__(self, url, api_key, output=None):
+    def __init__(self, url, api_key, output=None, *, user_agent="StudioMeyer-MCP"):
         self.url = url
         self.api_key = api_key
+        self.user_agent = user_agent
         self.output = output if output is not None else sys.stdout.buffer
         self.output_lock = threading.Lock()
         self.session_lock = threading.Lock()
@@ -243,6 +244,7 @@ class Bridge:
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
+            "User-Agent": self.user_agent,
         }
         with self.session_lock:
             if initialize:
@@ -372,7 +374,7 @@ def main(display_name, command, default_url, env_var, version):
         if any(not 33 <= ord(char) <= 126 for char in key):
             raise BridgeError("API key contains invalid characters.")
         url = validate_url(args.url)
-        Bridge(url, key).run(sys.stdin.buffer)
+        Bridge(url, key, user_agent=f"StudioMeyer-MCP/{version}").run(sys.stdin.buffer)
     except BridgeError as error:
         print(str(error), file=sys.stderr)
         return 2

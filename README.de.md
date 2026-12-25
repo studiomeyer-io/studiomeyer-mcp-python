@@ -2,7 +2,7 @@
 
 [English](README.md) | Deutsch
 
-Verbinde lokale MCP-Clients über stdio per `uvx` mit StudioMeyer Memory und StudioMeyer RAG. Beide Pakete nutzen Python ab 3.10 und die Standardbibliothek.
+Verbinde lokale MCP-Clients über stdio per `uvx` mit StudioMeyer Memory und StudioMeyer RAG. Beide Pakete nutzen Python ab 3.10 und die Standardbibliothek. Verwende mindestens Version 0.1.1 für den StudioMeyer-HTTP-User-Agent.
 
 | Server | PyPI-Paket | MCP-Registry-Name |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Setze `STUDIOMEYER_MEMORY_API_KEY` oder `STUDIOMEYER_RAG_API_KEY` in der Prozess
 
 Die Bridge überträgt einzelne UTF-8-JSON-RPC-Nachrichten, verarbeitet JSON- und POST-SSE-Antworten und sendet die ausgehandelten MCP-Session- und Protokoll-Header. Während regulärer Anfragen leitet sie SSE-Serveranfragen und Benachrichtigungen weiter. Die Client-Antworten sendet sie über separate HTTP-POSTs. Benachrichtigungen mit HTTP 202 erzeugen keine stdout-Antwort. Die Zeitlimits für Verbindungsaufbau und Socket-Lesevorgänge betragen 30 Sekunden, die Größenbegrenzung pro Antwortstrom 16 MiB. Bei HTTP 429, 5xx oder Verbindungsproblemen vor Beginn des Antwortstroms wiederholt sie ausschließlich eindeutig lesende MCP-Methoden bis zu dreimal insgesamt, mit Backoff und Beachtung des Retry-After-Headers bis 15 Sekunden. `tools/call` und andere potenziell zustandsändernde Aufrufe werden einmal gesendet. Prüfe bei unklarem Ausgang den Zustand des Vorgangs vor einer Wiederholung.
 
-Eigenständige GET-SSE-Ströme, SSE-Wiederaufnahme, automatische Session-Wiederherstellung und explizites Session-DELETE liegen außerhalb des Umfangs von Version 0.1.0. Verbinde den lokalen Client nach Ablauf einer Session erneut. Die Initialisierung erfolgt synchron, reguläre Anfragen können parallel laufen.
+Eigenständige GET-SSE-Ströme, SSE-Wiederaufnahme, automatische Session-Wiederherstellung und explizites Session-DELETE liegen außerhalb des Umfangs von Version 0.1.x. Verbinde den lokalen Client nach Ablauf einer Session erneut. Die Initialisierung erfolgt synchron, reguläre Anfragen können parallel laufen.
 
 ## Entwicklung
 

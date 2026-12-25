@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "studiomeyer-memory-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Connect MCP clients to the StudioMeyer Memory knowledge graph."
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.10"

@@ -73,6 +73,9 @@ class MockServer:
                 method = message.get("method", "client-response")
                 parent.requests.append((method, dict(self.headers.items()), message))
                 parent.counts[method] += 1
+                if self.headers.get("User-Agent") != "StudioMeyer-MCP/0.1.1":
+                    self.send(403, {"error": "Unexpected HTTP user-agent"})
+                    return
                 if self.headers.get("Authorization") != "Bearer " + parent.key:
                     self.send(401, {"error": "Invalid " + self.headers.get("Authorization", "")})
                     return
@@ -171,7 +174,7 @@ def output(process):
 def test_cli(package):
     version = invoke(package, args=("--version",))
     assert version.returncode == 0
-    assert version.stdout.strip() == f"{package[0].name} 0.1.0"
+    assert version.stdout.strip() == f"{package[0].name} 0.1.1"
     assert not version.stderr
     help = invoke(package, args=("--help",))
     assert help.returncode == 0
@@ -217,6 +220,7 @@ def test_stdio_json_sse_notification_and_session(package, mock):
         normalized = {name.lower(): value for name, value in headers.items()}
         assert normalized["authorization"] == "Bearer " + mock.key
         assert normalized["accept"] == "application/json, text/event-stream"
+        assert normalized["user-agent"] == "StudioMeyer-MCP/0.1.1"
         if method != "initialize":
             assert normalized["mcp-session-id"] == "mock-session"
             assert normalized["mcp-protocol-version"] == "2025-03-26"

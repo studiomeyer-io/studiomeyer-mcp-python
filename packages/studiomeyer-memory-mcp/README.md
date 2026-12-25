@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.studiomeyer/memory -->
 
-Connect MCP clients to the StudioMeyer Memory knowledge graph. This lightweight wrapper uses the MCP stdio transport locally and Streamable HTTP at `https://memory.studiomeyer.io/mcp-base`. Python 3.10+ and [uv](https://docs.astral.sh/uv/) are supported. There are no runtime dependencies beyond the Python standard library.
+Connect MCP clients to the StudioMeyer Memory knowledge graph. This lightweight wrapper uses the MCP stdio transport locally and Streamable HTTP at `https://memory.studiomeyer.io/mcp-base`. Python 3.10+ and [uv](https://docs.astral.sh/uv/) are supported. There are no runtime dependencies beyond the Python standard library. Use version 0.1.1 or later for the StudioMeyer HTTP user-agent.
 
 ## Run with uvx
 
